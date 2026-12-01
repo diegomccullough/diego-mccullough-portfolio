@@ -1,7 +1,23 @@
-/** High-level CollegeSwipe architecture — no proprietary internals. */
+/** High-level CollegeSwipe architecture — no proprietary internals. Draws in when revealed. */
+const nodes = [
+  { x: 24, y: 36, w: 200, title: 'iOS Client', lines: ['React Native + Expo', 'TypeScript UI'], d: 0 },
+  { x: 360, y: 36, w: 220, title: 'Supabase Backend', lines: ['Auth · API · Postgres', 'Filters · saved lists'], d: 120, core: true },
+  { x: 696, y: 36, w: 200, title: 'App Store', lines: ['Xcode submission', 'Production iOS build'], d: 240 },
+  { x: 120, y: 250, w: 280, title: 'Public Education Data', lines: ['Clean · normalize · enrich', 'AI-assisted extraction'], d: 360 },
+  { x: 520, y: 250, w: 280, title: 'Product Surfaces', lines: ['Swipe · match · scholarships', 'Reach / target / safety lists'], d: 480 },
+]
+
+const edges = [
+  [224, 96, 360, 96],
+  [580, 96, 696, 96],
+  [260, 250, 160, 156],
+  [400, 310, 470, 156],
+  [580, 310, 470, 156],
+]
+
 export default function ArchitectureDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6">
+    <div className="rounded-frame border border-line/15 bg-surface/70 p-4 sm:p-6" data-reveal>
       <svg
         viewBox="0 0 920 420"
         role="img"
@@ -9,73 +25,56 @@ export default function ArchitectureDiagram() {
         className="h-auto w-full"
       >
         <defs>
-          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="#486581" />
+          <marker id="arch-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="rgb(var(--accent))" />
           </marker>
+          <pattern id="arch-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="rgb(var(--line) / 0.12)" />
+          </pattern>
         </defs>
+        <rect width="920" height="420" fill="url(#arch-dots)" />
 
-        <rect x="24" y="36" width="200" height="120" rx="16" fill="#fff" stroke="#bcccdc" />
-        <text x="124" y="78" textAnchor="middle" fontSize="14" fontWeight="700" fill="#102a43">
-          iOS Client
-        </text>
-        <text x="124" y="102" textAnchor="middle" fontSize="12" fill="#486581">
-          React Native + Expo
-        </text>
-        <text x="124" y="124" textAnchor="middle" fontSize="12" fill="#486581">
-          TypeScript UI
-        </text>
+        {nodes.map((n) => {
+          const cx = n.x + n.w / 2
+          return (
+            <g key={n.title} className="arch-node" style={{ '--d': `${n.d}ms` }}>
+              <rect
+                x={n.x}
+                y={n.y}
+                width={n.w}
+                height="120"
+                rx="14"
+                fill="rgb(var(--raised))"
+                stroke={n.core ? 'rgb(var(--accent) / 0.6)' : 'rgb(var(--line) / 0.25)'}
+              />
+              <text x={cx} y={n.y + 46} textAnchor="middle" fontSize="15" fontWeight="600" fill="rgb(var(--fg))" fontFamily="Bricolage Grotesque, sans-serif">
+                {n.title}
+              </text>
+              {n.lines.map((line, i) => (
+                <text key={line} x={cx} y={n.y + 72 + i * 22} textAnchor="middle" fontSize="12" fill="rgb(var(--muted))" fontFamily="JetBrains Mono, monospace">
+                  {line}
+                </text>
+              ))}
+            </g>
+          )
+        })}
 
-        <rect x="360" y="36" width="220" height="120" rx="16" fill="#fff" stroke="#bcccdc" />
-        <text x="470" y="78" textAnchor="middle" fontSize="14" fontWeight="700" fill="#102a43">
-          Supabase Backend
-        </text>
-        <text x="470" y="102" textAnchor="middle" fontSize="12" fill="#486581">
-          Auth · API · Postgres
-        </text>
-        <text x="470" y="124" textAnchor="middle" fontSize="12" fill="#486581">
-          Filters · saved lists
-        </text>
-
-        <rect x="696" y="36" width="200" height="120" rx="16" fill="#fff" stroke="#bcccdc" />
-        <text x="796" y="78" textAnchor="middle" fontSize="14" fontWeight="700" fill="#102a43">
-          App Store
-        </text>
-        <text x="796" y="102" textAnchor="middle" fontSize="12" fill="#486581">
-          Xcode submission
-        </text>
-        <text x="796" y="124" textAnchor="middle" fontSize="12" fill="#486581">
-          Production iOS build
-        </text>
-
-        <rect x="120" y="250" width="280" height="120" rx="16" fill="#fff" stroke="#bcccdc" />
-        <text x="260" y="292" textAnchor="middle" fontSize="14" fontWeight="700" fill="#102a43">
-          Public Education Data
-        </text>
-        <text x="260" y="316" textAnchor="middle" fontSize="12" fill="#486581">
-          Clean · normalize · enrich
-        </text>
-        <text x="260" y="338" textAnchor="middle" fontSize="12" fill="#486581">
-          AI-assisted extraction
-        </text>
-
-        <rect x="520" y="250" width="280" height="120" rx="16" fill="#fff" stroke="#bcccdc" />
-        <text x="660" y="292" textAnchor="middle" fontSize="14" fontWeight="700" fill="#102a43">
-          Product Surfaces
-        </text>
-        <text x="660" y="316" textAnchor="middle" fontSize="12" fill="#486581">
-          Swipe · match · scholarships
-        </text>
-        <text x="660" y="338" textAnchor="middle" fontSize="12" fill="#486581">
-          Reach / target / safety lists
-        </text>
-
-        <line x1="224" y1="96" x2="360" y2="96" stroke="#486581" strokeWidth="2" markerEnd="url(#arrow)" />
-        <line x1="580" y1="96" x2="696" y2="96" stroke="#486581" strokeWidth="2" markerEnd="url(#arrow)" />
-        <line x1="260" y1="250" x2="160" y2="156" stroke="#486581" strokeWidth="2" markerEnd="url(#arrow)" />
-        <line x1="400" y1="310" x2="470" y2="156" stroke="#486581" strokeWidth="2" markerEnd="url(#arrow)" />
-        <line x1="580" y1="310" x2="470" y2="156" stroke="#486581" strokeWidth="2" markerEnd="url(#arrow)" />
+        {edges.map(([x1, y1, x2, y2], i) => (
+          <line
+            key={`${x1}-${y1}-${x2}`}
+            className="arch-line"
+            style={{ '--d': `${500 + i * 140}ms` }}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="rgb(var(--accent) / 0.8)"
+            strokeWidth="1.5"
+            markerEnd="url(#arch-arrow)"
+          />
+        ))}
       </svg>
-      <p className="mt-3 text-sm text-navy-600">
+      <p className="mt-4 text-sm leading-relaxed text-muted">
         Simplified production shape: a React Native client over Supabase/PostgreSQL, fed by a cleaned
         public-data pipeline, distributed through the App Store.
       </p>

@@ -1,8 +1,24 @@
 import ArchitectureDiagram from './ArchitectureDiagram'
-import { IconExternal } from './Icons'
+import { IconArrowUpRight } from './Icons'
 import SectionHeading from './SectionHeading'
 import VideoDemo, { hasPlayableVideo } from './VideoDemo'
 import { collegeswipe } from '../data/projects'
+
+function Shot({ image, className = '', eager = false }) {
+  return (
+    <div className={`media-frame ${className}`} data-reveal>
+      <img
+        src={image.src}
+        alt={image.alt}
+        width="1440"
+        height="900"
+        className="h-auto w-full"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </div>
+  )
+}
 
 export default function FeaturedCollegeSwipe() {
   const showWalkthrough = hasPlayableVideo(collegeswipe.walkthroughVideo)
@@ -10,198 +26,184 @@ export default function FeaturedCollegeSwipe() {
   return (
     <section
       id={collegeswipe.id}
-      className="border-y border-slate-200/80 bg-white py-16 sm:py-20"
+      className="section border-y border-line/10 bg-surface/40"
       aria-labelledby="collegeswipe-heading"
     >
-      <div className="section-container">
-        <SectionHeading
-          id="collegeswipe-heading"
-          eyebrow={collegeswipe.eyebrow}
-          title={collegeswipe.title}
-          description={collegeswipe.oneLiner}
-        />
-
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-navy-600">
-          <span className="rounded-full bg-accent/10 px-3 py-1 font-semibold text-accent">
-            {collegeswipe.status}
-          </span>
-          <span>{collegeswipe.role}</span>
-          <span aria-hidden="true">·</span>
-          <span>{collegeswipe.period}</span>
+      {/* Soft cinematic light behind the flagship */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(var(--accent)/0.10),transparent)]"
+        aria-hidden="true"
+      />
+      <div className="section-container relative">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            id="collegeswipe-heading"
+            index="02"
+            eyebrow={collegeswipe.eyebrow}
+            title={collegeswipe.title}
+            description={collegeswipe.oneLiner}
+          />
+          <div className="shrink-0 lg:pb-1" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
+              <span className="inline-flex items-center gap-2 text-accent">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                </span>
+                {collegeswipe.status}
+              </span>
+              <span>{collegeswipe.role}</span>
+              <span aria-hidden="true">·</span>
+              <span>{collegeswipe.period}</span>
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {collegeswipe.links.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className={link.primary ? 'btn-primary' : 'btn-secondary'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                  <IconArrowUpRight className="btn-arrow h-3.5 w-3.5" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          {collegeswipe.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className={link.primary ? 'btn-primary gap-1.5' : 'btn-secondary gap-1.5'}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {link.label}
-              <IconExternal className="h-3.5 w-3.5" />
-            </a>
-          ))}
-        </div>
+        <Shot image={collegeswipe.images[0]} className="mt-14" />
 
-        <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {collegeswipe.metrics.map((metric) => (
-            <div key={metric.label} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-navy-500">
+        <dl className="mt-12 grid grid-cols-2 gap-y-8 lg:grid-cols-4" data-reveal>
+          {collegeswipe.metrics.map((metric, i) => (
+            <div key={metric.label} className={`flex flex-col-reverse justify-end border-l border-line/15 pl-5 ${i === 0 ? 'lg:border-l-accent/70' : ''}`}>
+              <dt className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint">
                 {metric.label}
               </dt>
-              <dd className="mt-2 font-display text-2xl font-semibold text-navy-900">
+              <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-fg sm:text-5xl">
                 {metric.value}
               </dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          <div>
+        <div className="mt-24 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
             <h3 className="case-label">Problem</h3>
-            <p className="mt-3 text-base leading-relaxed text-navy-700">{collegeswipe.problem}</p>
-            <h3 className="case-label mt-8">Product response</h3>
-            <p className="mt-3 text-base leading-relaxed text-navy-700">{collegeswipe.solution}</p>
+            <p className="mt-4 font-display text-xl leading-snug tracking-[-0.01em] text-fg sm:text-2xl">
+              {collegeswipe.problem}
+            </p>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-sm">
-            <img
-              src={collegeswipe.images[0].src}
-              alt={collegeswipe.images[0].alt}
-              className="h-full w-full object-cover object-top"
-              loading="lazy"
-            />
+          <div data-reveal style={{ '--reveal-delay': '100ms' }}>
+            <h3 className="case-label">Product response</h3>
+            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{collegeswipe.solution}</p>
           </div>
         </div>
 
-        <div className="mt-12">
-          <h3 className="case-label">Application surfaces</h3>
-          <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200">
-            <img
-              src={collegeswipe.images[1].src}
-              alt={collegeswipe.images[1].alt}
-              className="w-full"
-              loading="lazy"
-            />
-          </div>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {collegeswipe.functionality.map((item) => (
-              <li
-                key={item}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy-700"
-              >
-                {item}
+        <div className="mt-24">
+          <h3 className="case-label" data-reveal>Application surfaces</h3>
+          <Shot image={collegeswipe.images[1]} className="mt-6" />
+          <ol className="mt-10 grid gap-x-12 sm:grid-cols-2" data-reveal>
+            {collegeswipe.functionality.map((item, i) => (
+              <li key={item} className="flex gap-4 border-t border-line/10 py-4 text-[0.95rem] leading-relaxed text-muted">
+                <span className="font-mono text-xs leading-7 text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item}</span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mt-24 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
-            <h3 className="case-label">Architecture</h3>
-            <p className="mt-3 text-base leading-relaxed text-navy-700">
-              Mobile client, managed backend, relational data, and a cleaned public-education dataset
-              assembled into a production App Store release.
-            </p>
-            <div className="mt-5">
+            <div data-reveal>
+              <h3 className="case-label">Architecture</h3>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                Mobile client, managed backend, relational data, and a cleaned public-education dataset
+                assembled into a production App Store release.
+              </p>
+            </div>
+            <div className="mt-6">
               <ArchitectureDiagram />
             </div>
-            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-navy-600">
+            <ul className="bullet-list mt-6 text-sm" data-reveal>
               {collegeswipe.architectureNotes.map((note) => (
-                <li key={note} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                  <span>{note}</span>
-                </li>
+                <li key={note}>{note}</li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="case-label">Technology stack</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {collegeswipe.stack.map((tech) => (
-                <li key={tech} className="tag">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            <h3 className="case-label mt-8">Engineering challenges</h3>
-            <div className="mt-4 space-y-4">
+            <div data-reveal>
+              <h3 className="case-label">Technology stack</h3>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {collegeswipe.stack.map((tech) => (
+                  <li key={tech} className="tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <h3 className="case-label mt-12" data-reveal>Engineering challenges</h3>
+            <div className="mt-5 divide-y divide-line/10 border-y border-line/10">
               {collegeswipe.challenges.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h4 className="font-semibold text-navy-900">{item.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-navy-600">{item.text}</p>
+                <div key={item.title} className="py-5" data-reveal>
+                  <h4 className="font-display text-lg font-semibold tracking-tight text-fg">{item.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+        <div className="mt-24 grid gap-12 border-t border-line/10 pt-12 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
             <h3 className="case-label">Diego&apos;s contributions</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-navy-700">
+            <ul className="bullet-list mt-5">
               {collegeswipe.contributions.diego.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div data-reveal style={{ '--reveal-delay': '100ms' }}>
             <h3 className="case-label">Collaborator</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-navy-700">
+            <ul className="bullet-list mt-5 [&>li]:before:bg-faint">
               {collegeswipe.contributions.collaborator.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-300" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-navy-500">
-              {collegeswipe.contributions.note}
-            </p>
+            <p className="mt-5 text-xs leading-relaxed text-faint">{collegeswipe.contributions.note}</p>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-24 grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <h3 className="case-label">Results &amp; impact</h3>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-navy-700">
-              {collegeswipe.impact.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
-              <img
-                src={collegeswipe.images[3].src}
-                alt={collegeswipe.images[3].alt}
-                className="w-full"
-                loading="lazy"
-              />
+            <div data-reveal>
+              <h3 className="case-label">Results &amp; impact</h3>
+              <ul className="bullet-list mt-5">
+                {collegeswipe.impact.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
+            <Shot image={collegeswipe.images[3]} className="mt-8" />
           </div>
-          <VideoDemo
-            src={collegeswipe.promoVideo.src}
-            poster={collegeswipe.promoVideo.poster}
-            title={collegeswipe.promoVideo.title}
-            caption={collegeswipe.promoVideo.caption}
-            externalUrl={collegeswipe.promoVideo.externalUrl}
-          />
+          <div data-reveal className="mx-auto w-full max-w-sm">
+            <VideoDemo
+              src={collegeswipe.promoVideo.src}
+              poster={collegeswipe.promoVideo.poster}
+              title={collegeswipe.promoVideo.title}
+              caption={collegeswipe.promoVideo.caption}
+              externalUrl={collegeswipe.promoVideo.externalUrl}
+            />
+          </div>
         </div>
 
         {showWalkthrough ? (
-          <div className="mt-12">
+          <div className="mt-24" data-reveal>
             <h3 className="case-label">Technical walkthrough</h3>
-            <p className="mt-3 max-w-2xl text-sm text-navy-600">
-              {collegeswipe.walkthroughVideo.caption}
-            </p>
+            <p className="mt-4 max-w-2xl text-sm text-muted">{collegeswipe.walkthroughVideo.caption}</p>
             <VideoDemo
-              className="mt-5 max-w-3xl"
+              className="mt-6 max-w-3xl"
               src={collegeswipe.walkthroughVideo.src}
               poster={collegeswipe.walkthroughVideo.poster}
               title={collegeswipe.walkthroughVideo.title}

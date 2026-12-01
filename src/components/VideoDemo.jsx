@@ -21,7 +21,7 @@ export default function VideoDemo({
 
   return (
     <figure className={className}>
-      <div className="overflow-hidden rounded-2xl bg-navy-900 shadow-sm ring-1 ring-slate-200/80">
+      <div className="media-frame bg-black">
         {youtubeId ? (
           <div className="aspect-video w-full">
             <iframe
@@ -35,7 +35,7 @@ export default function VideoDemo({
           </div>
         ) : (
           <video
-            className="mx-auto aspect-[9/16] max-h-[36rem] w-full max-w-md bg-black object-contain"
+            className="mx-auto aspect-[9/16] max-h-[38rem] w-full bg-black object-contain"
             controls
             playsInline
             preload="metadata"
@@ -48,17 +48,12 @@ export default function VideoDemo({
         )}
       </div>
       {(caption || externalUrl) && (
-        <figcaption className="mt-3 text-sm leading-relaxed text-navy-600">
+        <figcaption className="mt-4 text-sm leading-relaxed text-muted">
           {caption}
           {externalUrl ? (
             <>
               {' '}
-              <a
-                href={externalUrl}
-                className="font-medium text-accent underline-offset-2 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={externalUrl} className="link font-medium" target="_blank" rel="noopener noreferrer">
                 Open original
               </a>
               .

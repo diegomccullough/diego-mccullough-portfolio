@@ -1,10 +1,13 @@
-export default function SectionHeading({ id, eyebrow, title, description }) {
+export default function SectionHeading({ id, eyebrow, index, title, description }) {
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-3xl" data-reveal>
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
+        <p className="eyebrow flex items-center gap-3">
+          {index ? <span className="text-faint">{index}</span> : null}
+          <span>{eyebrow}</span>
+        </p>
       ) : null}
-      <h2 id={id} className="section-heading mt-2">
+      <h2 id={id} className="section-heading mt-4">
         {title}
       </h2>
       {description ? <p className="section-subheading">{description}</p> : null}

@@ -65,3 +65,19 @@ export function IconClose({ className = 'h-6 w-6' }) {
     </svg>
   )
 }
+
+export function IconArrowUpRight({ className = 'h-3.5 w-3.5' }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M9 7h8v8" />
+    </svg>
+  )
+}
+
+export function IconArrowDown({ className = 'h-4 w-4' }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+    </svg>
+  )
+}

@@ -1,30 +1,36 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        navy: {
-          50: '#f0f4f8',
-          100: '#d9e2ec',
-          200: '#bcccdc',
-          300: '#9fb3c8',
-          400: '#829ab1',
-          500: '#627d98',
-          600: '#486581',
-          700: '#334e68',
-          800: '#243b53',
-          900: '#102a43',
-        },
+        bg: token('bg'),
+        surface: token('surface'),
+        raised: token('raised'),
+        line: token('line'),
+        fg: token('fg'),
+        muted: token('muted'),
+        faint: token('faint'),
         accent: {
-          DEFAULT: '#1f6feb',
-          light: '#3b82f6',
-          dark: '#1554c0',
+          DEFAULT: token('accent'),
+          strong: token('accent-strong'),
         },
       },
       fontFamily: {
-        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
-        display: ['"Source Serif 4"', 'Georgia', 'serif'],
+        sans: ['"Instrument Sans"', 'ui-sans-serif', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Instrument Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      borderRadius: {
+        frame: 'var(--radius-frame)',
+      },
+      transitionTimingFunction: {
+        out: 'var(--ease-out)',
+      },
+      maxWidth: {
+        site: '76rem',
       },
     },
   },

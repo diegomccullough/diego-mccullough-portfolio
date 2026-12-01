@@ -111,15 +111,11 @@ export default function Hero() {
                 transition: 'transform 600ms var(--ease-out)',
               }}
             >
-              <div
-                className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.22),transparent)] blur-2xl"
-                aria-hidden="true"
-              />
-              <div className="media-frame rounded-[2rem] p-1.5">
+              <div className="overflow-hidden rounded-[1.75rem] border border-line/15 bg-surface shadow-lg shadow-black/40">
                 <img
                   src="/projects/collegeswipe/phone-swipe.jpg"
                   alt="CollegeSwipe iOS swipe card interface"
-                  className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-top"
+                  className="aspect-[4/5] w-full object-cover object-top"
                   fetchpriority="high"
                   decoding="async"
                 />

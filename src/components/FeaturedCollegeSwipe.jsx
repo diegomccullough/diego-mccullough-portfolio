@@ -73,9 +73,7 @@ export default function FeaturedCollegeSwipe() {
           </div>
         </div>
 
-        <Shot image={collegeswipe.images[0]} className="mt-14" />
-
-        <dl className="mt-12 grid grid-cols-2 gap-y-8 lg:grid-cols-4" data-reveal>
+        <dl className="mt-14 grid grid-cols-2 gap-y-8 lg:grid-cols-4" data-reveal>
           {collegeswipe.metrics.map((metric, i) => (
             <div key={metric.label} className={`flex flex-col-reverse justify-end border-l border-line/15 pl-5 ${i === 0 ? 'lg:border-l-accent/70' : ''}`}>
               <dt className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint">
@@ -88,16 +86,21 @@ export default function FeaturedCollegeSwipe() {
           ))}
         </dl>
 
-        <div className="mt-24 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div data-reveal>
             <h3 className="case-label">Problem</h3>
-            <p className="mt-4 font-display text-xl leading-snug tracking-[-0.01em] text-fg sm:text-2xl">
-              {collegeswipe.problem}
-            </p>
-          </div>
-          <div data-reveal style={{ '--reveal-delay': '100ms' }}>
-            <h3 className="case-label">Product response</h3>
+            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{collegeswipe.problem}</p>
+            <h3 className="case-label mt-10">Product response</h3>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{collegeswipe.solution}</p>
+          </div>
+          <div data-reveal className="mx-auto w-full max-w-sm">
+            <VideoDemo
+              src={collegeswipe.promoVideo.src}
+              poster={collegeswipe.promoVideo.poster}
+              title={collegeswipe.promoVideo.title}
+              caption={collegeswipe.promoVideo.caption}
+              externalUrl={collegeswipe.promoVideo.externalUrl}
+            />
           </div>
         </div>
 
@@ -187,15 +190,7 @@ export default function FeaturedCollegeSwipe() {
             </div>
             <Shot image={collegeswipe.images[3]} className="mt-8" />
           </div>
-          <div data-reveal className="mx-auto w-full max-w-sm">
-            <VideoDemo
-              src={collegeswipe.promoVideo.src}
-              poster={collegeswipe.promoVideo.poster}
-              title={collegeswipe.promoVideo.title}
-              caption={collegeswipe.promoVideo.caption}
-              externalUrl={collegeswipe.promoVideo.externalUrl}
-            />
-          </div>
+          <Shot image={collegeswipe.images[0]} className="lg:mt-10" />
         </div>
 
         {showWalkthrough ? (

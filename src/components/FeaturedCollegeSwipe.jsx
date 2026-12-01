@@ -6,13 +6,11 @@ import { collegeswipe } from '../data/projects'
 
 function Shot({ image, className = '', eager = false }) {
   return (
-    <div className={`media-frame ${className}`} data-reveal>
+    <div className={`overflow-hidden rounded-2xl border border-line/15 ${className}`}>
       <img
         src={image.src}
         alt={image.alt}
-        width="1440"
-        height="900"
-        className="h-auto w-full"
+        className="w-full"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
@@ -86,14 +84,24 @@ export default function FeaturedCollegeSwipe() {
           ))}
         </dl>
 
-        <div className="mt-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal>
+        <div className="mt-24 grid gap-10 lg:grid-cols-2">
+          <div>
             <h3 className="case-label">Problem</h3>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{collegeswipe.problem}</p>
             <h3 className="case-label mt-10">Product response</h3>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{collegeswipe.solution}</p>
           </div>
-          <div data-reveal className="mx-auto w-full max-w-sm">
+          <div className="overflow-hidden rounded-2xl border border-line/15 bg-surface shadow-sm">
+            <img
+              src={collegeswipe.images[0].src}
+              alt={collegeswipe.images[0].alt}
+              className="h-full w-full object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 w-full max-w-sm">
             <VideoDemo
               src={collegeswipe.promoVideo.src}
               poster={collegeswipe.promoVideo.poster}
@@ -101,7 +109,6 @@ export default function FeaturedCollegeSwipe() {
               caption={collegeswipe.promoVideo.caption}
               externalUrl={collegeswipe.promoVideo.externalUrl}
             />
-          </div>
         </div>
 
         <div className="mt-24">
@@ -188,9 +195,8 @@ export default function FeaturedCollegeSwipe() {
                 ))}
               </ul>
             </div>
-            <Shot image={collegeswipe.images[3]} className="mt-8" />
           </div>
-          <Shot image={collegeswipe.images[0]} className="lg:mt-10" />
+          <Shot image={collegeswipe.images[3]} />
         </div>
 
         {showWalkthrough ? (

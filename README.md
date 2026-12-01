@@ -1,6 +1,6 @@
 # Diego McCullough — Portfolio
 
-One-page portfolio built with React, Vite, and Tailwind CSS. Deploy-ready for Vercel.
+Internship-ready personal portfolio built with React, Vite, and Tailwind CSS. Deploy-ready for Vercel.
 
 ## Run locally
 
@@ -9,39 +9,31 @@ npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (usually `http://localhost:5173`).
-
-## Build for production
+## Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Resume PDF
+## Content & links
 
-Add your resume to:
+- Profile copy: `src/data/profile.js`
+- Experience: `src/data/experience.js`
+- Skills: `src/data/skills.js`
+- Project case studies: `src/data/projects.js`
+- URLs / media: `src/data/links.js`
+
+CollegeSwipe technical walkthrough video stays hidden until `COLLEGESWIPE_WALKTHROUGH_VIDEO_SRC` (or a YouTube id via `VideoDemo`) is set.
+
+## Résumé
+
+Place the PDF at:
 
 ```
 public/McCullough_Diego_Resume.pdf
 ```
 
-See `public/README-resume.md` for details.
+## Deploy
 
-## Placeholder links
-
-Update URLs in `src/data/links.js` before deploying.
-
-## Deploy to Vercel
-
-1. Push this project to GitHub.
-2. Import the repo at [vercel.com/new](https://vercel.com/new).
-3. Vercel auto-detects Vite — no extra settings required.
-4. Deploy.
-
-Or use the Vercel CLI:
-
-```bash
-npm i -g vercel
-vercel
-```
+Push to GitHub and import at [vercel.com/new](https://vercel.com/new). `vercel.json` already targets the Vite `dist` output.

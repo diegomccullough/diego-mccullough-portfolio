@@ -1,55 +1,20 @@
-const skillGroups = [
-  {
-    title: 'Software',
-    skills: ['JavaScript', 'React', 'React Native', 'Python', 'C++', 'Supabase', 'Git', 'GitHub'],
-  },
-  {
-    title: 'AI / Automation',
-    skills: [
-      'AI chatbots',
-      'Workflow automation',
-      'Prompt engineering',
-      'AI-assisted development',
-      'Business automation',
-    ],
-  },
-  {
-    title: 'Engineering / Data',
-    skills: [
-      'Circuit analysis',
-      'Differential equations',
-      'Numerical methods',
-      'Data analysis',
-      'Problem solving',
-    ],
-  },
-  {
-    title: 'Product / Leadership',
-    skills: [
-      'Startup building',
-      'Product strategy',
-      'User research',
-      'Outreach',
-      'Fundraising',
-      'Mentorship',
-      'Public speaking',
-    ],
-  },
-]
+import { skillGroups } from '../data/skills'
+import SectionHeading from './SectionHeading'
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-t border-slate-200/80 bg-white py-16 sm:py-20" aria-labelledby="skills-heading">
+    <section id="skills" className="py-16 sm:py-20" aria-labelledby="skills-heading">
       <div className="section-container">
-        <h2 id="skills-heading" className="section-heading">
-          Skills
-        </h2>
-        <p className="section-subheading">Technical, analytical, and leadership strengths across engineering and product.</p>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+        <SectionHeading
+          id="skills-heading"
+          eyebrow="Skills"
+          title="Technical toolkit"
+          description="Grouped by how I actually use them—no arbitrary percentages."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
-            <div key={group.title} className="card">
-              <h3 className="text-base font-bold text-navy-900">{group.title}</h3>
+            <div key={group.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="font-display text-base font-semibold text-navy-900">{group.title}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <li key={skill}>

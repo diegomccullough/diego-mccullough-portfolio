@@ -1,24 +1,32 @@
 /**
- * PLACEHOLDER LINKS — Replace each value below with your real URLs before deploying.
+ * External and asset links used across the portfolio.
+ * Leave optional demo URLs empty/null so UI can hide unfinished media.
  */
 
-// TODO: Replace with your GitHub profile URL
 export const GITHUB_URL = 'https://github.com/diegomccullough'
-
-// TODO: Replace with your LinkedIn profile URL
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/diego-mccullough/'
-
-// Place resume PDF in /public/McCullough_Diego_Resume.pdf (see public/README-resume.md)
 export const RESUME_URL = '/McCullough_Diego_Resume.pdf'
 
-// TODO: Replace with CollegeSwipe website URL
 export const COLLEGESWIPE_WEBSITE_URL = 'https://collegeswipe.app'
+export const COLLEGESWIPE_APP_STORE_URL =
+  'https://apps.apple.com/us/app/collegeswipe/id6756989742'
+export const COLLEGESWIPE_INSTAGRAM_URL = 'https://www.instagram.com/collegeswipe1/'
+export const COLLEGESWIPE_PROMO_REEL_URL = 'https://www.instagram.com/reel/DUBC4TEDTOq/'
 
-// TODO: Replace with CollegeSwipe App Store URL
-export const COLLEGESWIPE_APP_STORE_URL = 'https://apps.apple.com/app/collegeswipe/id6756989742'
+/** Self-hosted Instagram promo (Diego speaking) */
+export const COLLEGESWIPE_PROMO_VIDEO_SRC = '/collegeswipe-promo.mp4'
+export const COLLEGESWIPE_PROMO_POSTER_SRC = '/collegeswipe-promo-poster.jpg'
 
-// TODO: Replace with your demo video URL (CollegeSwipe or other)
-export const DEMO_VIDEO_URL = 'https://your-demo-video-link.com'
+/**
+ * Technical walkthrough Diego will record separately.
+ * Keep empty until a real hosted URL or file is available — VideoDemo hides itself otherwise.
+ */
+export const COLLEGESWIPE_WALKTHROUGH_VIDEO_SRC = ''
+export const COLLEGESWIPE_WALKTHROUGH_POSTER_SRC = ''
+
+export const KINETICAUTH_DEMO_URL = 'https://kinetic-auth-ai.vercel.app'
+export const KINETICAUTH_GITHUB_URL = 'https://github.com/diegomccullough/Kinetic-Auth-Ai'
+export const KINETICAUTH_DEVPOST_URL = 'https://devpost.com/software/kineticauth'
 
 export const EMAIL = 'diegomccullough27@gmail.com'
 export const EMAIL_MAILTO = `mailto:${EMAIL}`

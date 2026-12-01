@@ -1,48 +1,8 @@
-import { useEffect, useRef } from 'react'
 import { EMAIL_MAILTO, RESUME_URL } from '../data/links'
 import { HERO_HIGHLIGHTS, PROFILE } from '../data/profile'
 import { IconArrowDown } from './Icons'
 
-/** Subtle layered depth: phone drifts with pointer + scroll. Disabled for reduced motion. */
-function useParallax(ref) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    let px = 0
-    let py = 0
-    let frame = 0
-    const apply = () => {
-      frame = 0
-      const scroll = Math.min(window.scrollY, 800)
-      el.style.setProperty('--tx', `${px * 10}px`)
-      el.style.setProperty('--ty', `${py * 10 - scroll * 0.08}px`)
-      el.style.setProperty('--rx', `${-py * 4}deg`)
-      el.style.setProperty('--ry', `${px * 5}deg`)
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(apply)
-    }
-    const onPointer = (e) => {
-      if (e.pointerType !== 'mouse') return
-      px = e.clientX / window.innerWidth - 0.5
-      py = e.clientY / window.innerHeight - 0.5
-      schedule()
-    }
-    window.addEventListener('pointermove', onPointer, { passive: true })
-    window.addEventListener('scroll', schedule, { passive: true })
-    return () => {
-      window.removeEventListener('pointermove', onPointer)
-      window.removeEventListener('scroll', schedule)
-      cancelAnimationFrame(frame)
-    }
-  }, [ref])
-}
-
 export default function Hero() {
-  const visualRef = useRef(null)
-  useParallax(visualRef)
-
   return (
     <section className="relative -mt-16 overflow-hidden pt-16" aria-labelledby="hero-heading">
       {/* Atmosphere: one soft light source + a faint engineering grid */}
@@ -59,7 +19,7 @@ export default function Hero() {
       </div>
 
       <div className="section-container relative pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-24">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+        <div className="max-w-4xl">
           <div className="min-w-0">
             <p className="eyebrow hero-rise" style={{ '--d': '0ms' }}>
               {PROFILE.school} · {PROFILE.degree} · {PROFILE.graduation}
@@ -101,31 +61,6 @@ export default function Hero() {
             </div>
           </div>
 
-          <figure className="hero-rise relative mx-auto w-full max-w-[19rem] sm:max-w-sm" style={{ '--d': '220ms' }}>
-            <div
-              ref={visualRef}
-              className="relative will-change-transform"
-              style={{
-                transform:
-                  'perspective(1200px) translate3d(var(--tx,0),var(--ty,0),0) rotateX(var(--rx,0)) rotateY(var(--ry,0))',
-                transition: 'transform 600ms var(--ease-out)',
-              }}
-            >
-              <div className="overflow-hidden rounded-[1.75rem] border border-line/15 bg-surface shadow-lg shadow-black/40">
-                <img
-                  src="/projects/collegeswipe/phone-swipe.jpg"
-                  alt="CollegeSwipe iOS swipe card interface"
-                  className="aspect-[4/5] w-full object-cover object-top"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-            </div>
-            <figcaption className="mt-5 flex items-center justify-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-faint lg:justify-start">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              Flagship product: CollegeSwipe on iOS
-            </figcaption>
-          </figure>
         </div>
 
         <dl className="hero-rise mt-20 grid grid-cols-2 gap-y-8 border-t border-line/15 pt-8 lg:grid-cols-4" style={{ '--d': '460ms' }}>
